@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_mexcbt/view
+
+    The MEXCBT activity page.
+
+    Context variables required for this template:
+    * hasdates, timeopen, timeclose - the test window
+    * allowretake - retake text
+    * maxattempts - optional number
+    * canattempt, launchurl, blocked, blockedmessage - the launch button
+    * hasstatus, status, hasgrade, grade, grademax - the user's own result
+    * hasreviewlist, reviewlist - teacher list (mod_mexcbt/review_list)
+
+    Example context (json):
+    {
+        "hasdates": true, "timeopen": "Monday, 6 April 2026, 9:00 AM", "timeclose": null,
+        "allowretake": "Retakes are allowed", "maxattempts": 1,
+        "canattempt": true, "launchurl": "https://portal.example/mod/mexcbt/launch.php?id=1&sesskey=x",
+        "blocked": false, "blockedmessage": "",
+        "hasstatus": true, "status": "Completed", "hasgrade": true, "grade": "18.00", "grademax": "20.00",
+        "hasreviewlist": false, "reviewlist": null
+    }
+}}
+<div class="mod_mexcbt-view">
+    <dl class="row">
+        {{#hasdates}}
+            {{#timeopen}}
+            <dt class="col-sm-3">{{#str}} timeopen, mod_mexcbt {{/str}}</dt>
+            <dd class="col-sm-9">{{timeopen}}</dd>
+            {{/timeopen}}
+            {{#timeclose}}
+            <dt class="col-sm-3">{{#str}} timeclose, mod_mexcbt {{/str}}</dt>
+            <dd class="col-sm-9">{{timeclose}}</dd>
+            {{/timeclose}}
+        {{/hasdates}}
+        <dt class="col-sm-3">{{#str}} allowretake, mod_mexcbt {{/str}}</dt>
+        <dd class="col-sm-9">{{allowretake}}</dd>
+        {{#maxattempts}}
+        <dt class="col-sm-3">{{#str}} maxattempts, mod_mexcbt {{/str}}</dt>
+        <dd class="col-sm-9">{{maxattempts}}</dd>
+        {{/maxattempts}}
+        {{#hasstatus}}
+        <dt class="col-sm-3">{{#str}} mystatus, mod_mexcbt {{/str}}</dt>
+        <dd class="col-sm-9">{{status}}</dd>
+        {{/hasstatus}}
+        {{#hasgrade}}
+        <dt class="col-sm-3">{{#str}} mygrade, mod_mexcbt {{/str}}</dt>
+        <dd class="col-sm-9">{{grade}} / {{grademax}}</dd>
+        {{/hasgrade}}
+    </dl>
+    {{#canattempt}}
+        {{#blocked}}
+        <div class="alert alert-info" role="status">{{blockedmessage}}</div>
+        {{/blocked}}
+        {{^blocked}}
+        <a class="btn btn-primary" href="{{launchurl}}">{{#str}} starttest, mod_mexcbt {{/str}}</a>
+        {{/blocked}}
+    {{/canattempt}}
+    {{#hasreviewlist}}
+        {{#reviewlist}}
+        {{> mod_mexcbt/review_list }}
+        {{/reviewlist}}
+    {{/hasreviewlist}}
+</div>

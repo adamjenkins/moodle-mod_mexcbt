@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_mexcbt/autopost
+
+    Auto-submitting form used for the OIDC login initiation, the id_token response and same-site
+    reposts (adapted from mod_lti/repost_crosssite, copyright 2021 Cengage). When MEXCBT does not
+    respond, a help message with a link back to the activity appears after a delay.
+
+    Context variables required for this template:
+    * url - form action
+    * fields - list of {name, value}
+    * hashelp - whether to show the outage help
+    * returnurl - link target of the outage help
+
+    Example context (json):
+    {
+        "url": "https://mexcbt.example/lti/login",
+        "fields": [{"name": "iss", "value": "https://portal.example"}, {"name": "login_hint", "value": "abc"}],
+        "hashelp": true,
+        "returnurl": "https://portal.example/mod/mexcbt/view.php?id=1"
+    }
+}}
+<form action="{{url}}" method="post" id="mod_mexcbt_autopost" enctype="application/x-www-form-urlencoded">
+    {{#fields}}
+    <input type="hidden" name="{{name}}" value="{{value}}">
+    {{/fields}}
+    <p>{{#str}} redirecting, mod_mexcbt {{/str}}</p>
+    <noscript>
+        <button type="submit" class="btn btn-primary">{{#str}} continue {{/str}}</button>
+    </noscript>
+</form>
+{{#hashelp}}
+<div id="mod_mexcbt_autopost_help" class="alert alert-warning mt-3" role="status" hidden>
+    <p>{{#str}} mexcbtnoresponse, mod_mexcbt {{/str}}</p>
+    <a href="{{returnurl}}" class="btn btn-secondary">{{#str}} backtoactivity, mod_mexcbt {{/str}}</a>
+</div>
+{{/hashelp}}
+{{#js}}
+document.getElementById('mod_mexcbt_autopost').submit();
+{{#hashelp}}
+setTimeout(function() {
+    var help = document.getElementById('mod_mexcbt_autopost_help');
+    if (help) {
+        help.hidden = false;
+    }
+}, 15000);
+{{/hashelp}}
+{{/js}}
