@@ -58,9 +58,18 @@ final class id_token_builder {
             $context = \core\context\course::instance($course->id);
             $identity = (new claim_builder((int) $launch->userid, $context, true, tool_policy::for_mexcbt()))
                 ->get_claims(true);
-            return self::deep_linking_claims($identity, $issuer, $clientid, (string) $launch->deploymentid,
-                login_request::get_deep_link_url(), $course, self::get_deep_link_return_url(), (string) $launch->dldata,
-                $nonce, $now);
+            return self::deep_linking_claims(
+                $identity,
+                $issuer,
+                $clientid,
+                (string) $launch->deploymentid,
+                login_request::get_deep_link_url(),
+                $course,
+                self::get_deep_link_return_url(),
+                (string) $launch->dldata,
+                $nonce,
+                $now
+            );
         }
 
         $cm = get_coursemodule_from_id('mexcbt', $launch->cmid, $course->id, false, MUST_EXIST);
@@ -76,12 +85,24 @@ final class id_token_builder {
         if ($isreview) {
             $target = (string) $mexcbt->reviewurl;
             $stored = json_decode((string) $mexcbt->reviewcustom, true);
-            $custom = array_merge(is_array($stored) ? $stored : [],
-                claim_builder::get_review_custom((int) $launch->examineeid, $context));
+            $custom = array_merge(
+                is_array($stored) ? $stored : [],
+                claim_builder::get_review_custom((int) $launch->examineeid, $context)
+            );
         }
         $encoding = (string) (get_config('mod_mexcbt', 'customencoding') ?: 'json');
-        return self::resource_link_claims($identity, $issuer, $clientid, (string) $launch->deploymentid, $target,
-            $course, $mexcbt, self::encode_custom($custom, $encoding), $nonce, $now);
+        return self::resource_link_claims(
+            $identity,
+            $issuer,
+            $clientid,
+            (string) $launch->deploymentid,
+            $target,
+            $course,
+            $mexcbt,
+            self::encode_custom($custom, $encoding),
+            $nonce,
+            $now
+        );
     }
 
     /**
@@ -99,11 +120,30 @@ final class id_token_builder {
      * @param int $now
      * @return array
      */
-    public static function resource_link_claims(array $identity, string $issuer, string $clientid, string $deploymentid,
-            string $targetlinkuri, \stdClass $course, \stdClass $mexcbt, $custom, string $nonce, int $now): array {
+    public static function resource_link_claims(
+        array $identity,
+        string $issuer,
+        string $clientid,
+        string $deploymentid,
+        string $targetlinkuri,
+        \stdClass $course,
+        \stdClass $mexcbt,
+        $custom,
+        string $nonce,
+        int $now
+    ): array {
         $p = platform::CLAIM_PREFIX;
-        $claims = self::common_claims($identity, $issuer, $clientid, $deploymentid, $targetlinkuri, $course,
-            util::MSG_RESOURCELINK, $nonce, $now);
+        $claims = self::common_claims(
+            $identity,
+            $issuer,
+            $clientid,
+            $deploymentid,
+            $targetlinkuri,
+            $course,
+            util::MSG_RESOURCELINK,
+            $nonce,
+            $now
+        );
         $claims[$p . '/claim/resource_link'] = [
             'id' => (string) $mexcbt->resourcelinkid,
             'title' => self::plain((string) $mexcbt->name, \core\context\course::instance($course->id)),
@@ -132,10 +172,29 @@ final class id_token_builder {
      * @param int $now
      * @return array
      */
-    public static function deep_linking_claims(array $identity, string $issuer, string $clientid, string $deploymentid,
-            string $targetlinkuri, \stdClass $course, string $returnurl, string $data, string $nonce, int $now): array {
-        $claims = self::common_claims($identity, $issuer, $clientid, $deploymentid, $targetlinkuri, $course,
-            util::MSG_DEEPLINKING, $nonce, $now);
+    public static function deep_linking_claims(
+        array $identity,
+        string $issuer,
+        string $clientid,
+        string $deploymentid,
+        string $targetlinkuri,
+        \stdClass $course,
+        string $returnurl,
+        string $data,
+        string $nonce,
+        int $now
+    ): array {
+        $claims = self::common_claims(
+            $identity,
+            $issuer,
+            $clientid,
+            $deploymentid,
+            $targetlinkuri,
+            $course,
+            util::MSG_DEEPLINKING,
+            $nonce,
+            $now
+        );
         $claims['https://purl.imsglobal.org/spec/lti-dl/claim/deep_linking_settings'] = [
             'deep_link_return_url' => $returnurl,
             'accept_types' => ['ltiResourceLink'],
@@ -197,8 +256,17 @@ final class id_token_builder {
      * @param int $now
      * @return array
      */
-    private static function common_claims(array $identity, string $issuer, string $clientid, string $deploymentid,
-            string $targetlinkuri, \stdClass $course, string $messagetype, string $nonce, int $now): array {
+    private static function common_claims(
+        array $identity,
+        string $issuer,
+        string $clientid,
+        string $deploymentid,
+        string $targetlinkuri,
+        \stdClass $course,
+        string $messagetype,
+        string $nonce,
+        int $now
+    ): array {
         $p = platform::CLAIM_PREFIX;
         $roles = $identity[$p . '/claim/roles'] ?? [];
         return [

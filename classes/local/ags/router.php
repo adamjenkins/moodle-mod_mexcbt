@@ -41,8 +41,14 @@ final class router {
      * @param array $query query parameters
      * @return response
      */
-    public static function handle(string $method, string $path, string $authorization, string $body,
-            string $contenttype, array $query = []): response {
+    public static function handle(
+        string $method,
+        string $path,
+        string $authorization,
+        string $body,
+        string $contenttype,
+        array $query = []
+    ): response {
         global $DB;
         if (!preg_match('#^/(\d+)/lineitems/([0-9a-fA-F-]{36})(/scores|/results)?/?$#', $path, $m)) {
             return response::error(404, 'not_found');

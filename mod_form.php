@@ -53,18 +53,38 @@ class mod_mexcbt_mod_form extends moodleform_mod {
         $instance = !empty($this->current->instance)
             ? $DB->get_record('mexcbt', ['id' => $this->current->instance]) : null;
         if ($instance) {
-            $mform->addElement('static', 'targetlinkuri_display', get_string('targetlinkuri', 'mod_mexcbt'),
-                s($instance->targetlinkuri));
-            $mform->addElement('static', 'deliveryid_display', get_string('deliveryid', 'mod_mexcbt'),
-                s((string) $instance->deliveryid));
+            $mform->addElement(
+                'static',
+                'targetlinkuri_display',
+                get_string('targetlinkuri', 'mod_mexcbt'),
+                s($instance->targetlinkuri)
+            );
+            $mform->addElement(
+                'static',
+                'deliveryid_display',
+                get_string('deliveryid', 'mod_mexcbt'),
+                s((string) $instance->deliveryid)
+            );
             $codes = json_decode((string) $instance->academicstandardcodes, true);
-            $mform->addElement('static', 'codes_display', get_string('academicstandardcodes', 'mod_mexcbt'),
-                is_array($codes) && $codes ? s(implode(', ', $codes)) : get_string('none'));
-            $mform->addElement('static', 'reviewable_display', get_string('reviewable', 'mod_mexcbt'),
+            $mform->addElement(
+                'static',
+                'codes_display',
+                get_string('academicstandardcodes', 'mod_mexcbt'),
+                is_array($codes) && $codes ? s(implode(', ', $codes)) : get_string('none')
+            );
+            $mform->addElement(
+                'static',
+                'reviewable_display',
+                get_string('reviewable', 'mod_mexcbt'),
                 $instance->reviewable ? s(get_string('reviewableyes', 'mod_mexcbt', (string) $instance->reviewstatuses))
-                    : get_string('no'));
-            $mform->addElement('static', 'maxattempts_display', get_string('maxattempts', 'mod_mexcbt'),
-                $instance->maxattempts ? (int) $instance->maxattempts : get_string('unlimited'));
+                : get_string('no')
+            );
+            $mform->addElement(
+                'static',
+                'maxattempts_display',
+                get_string('maxattempts', 'mod_mexcbt'),
+                $instance->maxattempts ? (int) $instance->maxattempts : get_string('unlimited')
+            );
         } else {
             $mform->addElement('static', 'addviadeeplinking', '', get_string('addviadeeplinking', 'mod_mexcbt'));
             $mform->addElement('text', 'targetlinkuri', get_string('targetlinkuri', 'mod_mexcbt'), ['size' => '80']);

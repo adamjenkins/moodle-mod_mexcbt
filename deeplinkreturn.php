@@ -42,8 +42,11 @@ try {
     $response = (new deeplink_response())->process($jwt, (int) $USER->id);
 } catch (moodle_exception $e) {
     debugging('mod_mexcbt Deep Linking response rejected: ' . $e->errorcode . ' ' . ($e->a ?? ''), DEBUG_DEVELOPER);
-    throw new moodle_exception($e->errorcode === 'error:mexcbtunavailable' ? 'error:mexcbtunavailable' : 'error:dlrejected',
-        'mod_mexcbt', new moodle_url('/my/courses.php'));
+    throw new moodle_exception(
+        $e->errorcode === 'error:mexcbtunavailable' ? 'error:mexcbtunavailable' : 'error:dlrejected',
+        'mod_mexcbt',
+        new moodle_url('/my/courses.php')
+    );
 }
 
 $launch = $response['launch'];
@@ -59,8 +62,12 @@ $DB->delete_records('mexcbt_launch', ['id' => $launch->id]);
 
 $courseurl = course_get_url($course, $sectionnum);
 if ($response['errormsg'] !== null) {
-    redirect($courseurl, get_string('dlerrorfrommexcbt', 'mod_mexcbt', s($response['errormsg'])), null,
-        \core\output\notification::NOTIFY_ERROR);
+    redirect(
+        $courseurl,
+        get_string('dlerrorfrommexcbt', 'mod_mexcbt', s($response['errormsg'])),
+        null,
+        \core\output\notification::NOTIFY_ERROR
+    );
 }
 if (!$response['items']) {
     redirect($courseurl, get_string('dlnoitems', 'mod_mexcbt'), null, \core\output\notification::NOTIFY_INFO);
@@ -74,8 +81,16 @@ $cmids = deeplink_response::create_activities($course, $sectionnum, $response['i
 ])->trigger();
 
 if (count($cmids) === 1) {
-    redirect(new moodle_url('/course/modedit.php', ['update' => reset($cmids), 'return' => 0, 'sr' => $sectionnum]),
-        get_string('dlitemsadded', 'mod_mexcbt', 1), null, \core\output\notification::NOTIFY_SUCCESS);
+    redirect(
+        new moodle_url('/course/modedit.php', ['update' => reset($cmids), 'return' => 0]),
+        get_string('dlitemsadded', 'mod_mexcbt', 1),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
-redirect($courseurl, get_string('dlitemsadded', 'mod_mexcbt', count($cmids)), null,
-    \core\output\notification::NOTIFY_SUCCESS);
+redirect(
+    $courseurl,
+    get_string('dlitemsadded', 'mod_mexcbt', count($cmids)),
+    null,
+    \core\output\notification::NOTIFY_SUCCESS
+);

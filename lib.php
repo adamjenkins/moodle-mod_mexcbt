@@ -323,8 +323,11 @@ function mexcbt_view($mexcbt, $course, $cm, $context) {
  * @param stdClass $course
  * @return \core_course\local\entity\content_item[]
  */
-function mexcbt_get_course_content_items(\core_course\local\entity\content_item $defaultmodulecontentitem, \stdClass $user,
-        \stdClass $course) {
+function mexcbt_get_course_content_items(
+    \core_course\local\entity\content_item $defaultmodulecontentitem,
+    \stdClass $user,
+    \stdClass $course
+) {
     $configured = \mod_mexcbt\platform::is_configured() && \mod_mexcbt\local\login_request::get_deep_link_url() !== '';
     $link = new moodle_url('/mod/mexcbt/deeplink.php', ['course' => $course->id]);
     return [
@@ -444,16 +447,23 @@ function mexcbt_get_window_state(stdClass $mexcbt, ?int $now = null): ?string {
  * @param moodle_url|null $returnurl target of the "MEXCBT did not respond" help, null = none
  * @return void
  */
-function mexcbt_output_autopost(string $url, array $params, context $context, moodle_url $pageurl,
-        ?moodle_url $returnurl = null): void {
+function mexcbt_output_autopost(
+    string $url,
+    array $params,
+    context $context,
+    moodle_url $pageurl,
+    ?moodle_url $returnurl = null
+): void {
     global $OUTPUT, $PAGE;
     $PAGE->set_url($pageurl);
     $PAGE->set_context($context);
     $PAGE->set_pagelayout('embedded');
     $PAGE->set_title(get_string('modulename', 'mod_mexcbt'));
     echo $OUTPUT->header();
-    echo $OUTPUT->render_from_template('mod_mexcbt/autopost',
-        (new \mod_mexcbt\output\autopost($url, $params, $returnurl))->export_for_template($OUTPUT));
+    echo $OUTPUT->render_from_template(
+        'mod_mexcbt/autopost',
+        (new \mod_mexcbt\output\autopost($url, $params, $returnurl))->export_for_template($OUTPUT)
+    );
     echo $OUTPUT->footer();
 }
 

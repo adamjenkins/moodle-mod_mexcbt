@@ -46,8 +46,13 @@ final class login_request {
      * @param int|null $examineeid the examinee for a review launch, null for a test launch
      * @return array{url: string, params: array, launch: \stdClass}
      */
-    public static function create_resource_link(\stdClass $mexcbt, int $cmid, int $userid, string $deploymentid,
-            ?int $examineeid = null): array {
+    public static function create_resource_link(
+        \stdClass $mexcbt,
+        int $cmid,
+        int $userid,
+        string $deploymentid,
+        ?int $examineeid = null
+    ): array {
         $launch = self::insert_launch([
             'userid' => $userid,
             'courseid' => (int) $mexcbt->course,

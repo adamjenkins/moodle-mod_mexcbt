@@ -103,8 +103,13 @@ final class ags_scores_test extends \advanced_testcase {
             'scoreGiven' => 15,
             'scoreMaximum' => 20,
         ], $score);
-        return router::handle('POST', '/' . $mexcbt->course . '/lineitems/' . $mexcbt->lineitemid . '/scores',
-            $auth ?? $this->bearer(), json_encode($body), 'application/vnd.ims.lis.v1.score+json');
+        return router::handle(
+            'POST',
+            '/' . $mexcbt->course . '/lineitems/' . $mexcbt->lineitemid . '/scores',
+            $auth ?? $this->bearer(),
+            json_encode($body),
+            'application/vnd.ims.lis.v1.score+json'
+        );
     }
 
     /**
@@ -174,8 +179,13 @@ final class ags_scores_test extends \advanced_testcase {
         $wrongcourse = clone($this->mexcbt);
         $wrongcourse->course = $this->course->id + 1000;
         $this->assertSame(404, $this->post([], null, $wrongcourse)->status);
-        $this->assertSame(405, router::handle('DELETE', '/' . $this->course->id . '/lineitems/' . $this->mexcbt->lineitemid,
-            $this->bearer(), '', '')->status);
+        $this->assertSame(405, router::handle(
+            'DELETE',
+            '/' . $this->course->id . '/lineitems/' . $this->mexcbt->lineitemid,
+            $this->bearer(),
+            '',
+            ''
+        )->status);
         $this->assertSame(400, $this->post(['activityProgress' => 'Nonsense'])->status);
         $this->assertSame(400, $this->post(['scoreMaximum' => null])->status);
     }

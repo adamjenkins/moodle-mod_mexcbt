@@ -77,8 +77,10 @@ if ($scope === '' || $responsetype === '' || $clientid === '' || $loginhint === 
     $error = 'login_required';
 } else {
     $launch = $DB->get_record('mexcbt_launch', ['token' => $messagehint]);
-    if (!$launch || (int) $launch->timeexpires < time() || (int) $launch->userid !== (int) $USER->id
-            || !hash_equals((string) $launch->loginhint, $loginhint) || $launch->nonce !== null) {
+    if (
+        !$launch || (int) $launch->timeexpires < time() || (int) $launch->userid !== (int) $USER->id
+            || !hash_equals((string) $launch->loginhint, $loginhint) || $launch->nonce !== null
+    ) {
         $launch = null;
         $error = 'access_denied';
     }
@@ -108,8 +110,12 @@ if ($launch) {
     } else {
         if ($launch->messagetype === util::MSG_DEEPLINKING) {
             // Keep the state while the teacher browses MEXCBT.
-            $DB->set_field('mexcbt_launch', 'timeexpires', time() + \mod_mexcbt\local\login_request::DL_TTL,
-                ['id' => $launch->id]);
+            $DB->set_field(
+                'mexcbt_launch',
+                'timeexpires',
+                time() + \mod_mexcbt\local\login_request::DL_TTL,
+                ['id' => $launch->id]
+            );
         }
         try {
             $params['id_token'] = platform::sign(id_token_builder::build_for_launch($launch, $nonce));

@@ -34,16 +34,21 @@ final class generator_test extends \advanced_testcase {
         $this->assertFalse($DB->record_exists('mexcbt', ['course' => $course->id]));
         $mexcbt = $gen->create_module('mexcbt', ['course' => $course->id]);
         $record = $DB->get_record('mexcbt', ['id' => $mexcbt->id], '*', MUST_EXIST);
-        $this->assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/',
-            $record->resourcelinkid);
+        $this->assertMatchesRegularExpression(
+            '/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/',
+            $record->resourcelinkid
+        );
         $this->assertNotSame($record->resourcelinkid, $record->lineitemid);
         $this->assertNotEmpty($record->deliveryid);
         $this->assertSame(sha1($record->deliveryid), $record->deliveryidhash);
 
         $user = $gen->create_user();
         $gen->enrol_user($user->id, $course->id, 'student');
-        $grade = $gen->get_plugin_generator('mod_mexcbt')->create_score((int) $mexcbt->id, (int) $user->id,
-            ['scoregiven' => 12, 'scoremaximum' => 20]);
+        $grade = $gen->get_plugin_generator('mod_mexcbt')->create_score(
+            (int) $mexcbt->id,
+            (int) $user->id,
+            ['scoregiven' => 12, 'scoremaximum' => 20]
+        );
         $this->assertSame('Completed', $grade->activityprogress);
         $results = api::get_results((int) $mexcbt->id);
         $this->assertSame(12.0, $results[$user->id]->scoregiven);

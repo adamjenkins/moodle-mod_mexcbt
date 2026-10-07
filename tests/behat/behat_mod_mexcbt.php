@@ -72,6 +72,10 @@ class behat_mod_mexcbt extends behat_base {
             throw new SkippedException('eportal-mock-mexcbt is not running at ' . $this->mock_url());
         }
         $base = $this->mock_url();
+        // The Behat site starts with core's curl defaults, which block the loopback mock (owner decision 10).
+        $port = (string) (parse_url($base, PHP_URL_PORT) ?? 80);
+        set_config('curlsecurityblockedhosts', "192.168.0.0/16\n10.0.0.0/8\n172.16.0.0/12\n0.0.0.0\n169.254.169.254\n0000::1");
+        set_config('curlsecurityallowedport', "443\n80\n" . $port);
         set_config('clientid', 'MDAwMDAx', 'mod_mexcbt');
         set_config('portalid', 'portal-0001', 'mod_mexcbt');
         set_config('loginurl', $base . '/lti/login', 'mod_mexcbt');
@@ -97,8 +101,10 @@ class behat_mod_mexcbt extends behat_base {
         }
         if (empty($report['ok'])) {
             $failed = array_filter($report['checks'] ?? [], fn($c) => empty($c['ok']));
-            throw new ExpectationException('MEXCBT mock checks failed: ' . json_encode(array_values($failed)),
-                $this->getSession());
+            throw new ExpectationException(
+                'MEXCBT mock checks failed: ' . json_encode(array_values($failed)),
+                $this->getSession()
+            );
         }
     }
 

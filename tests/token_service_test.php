@@ -89,8 +89,10 @@ final class token_service_test extends \advanced_testcase {
         $this->assertSame(3600, $body['expires_in']);
         $this->assertSame(token_service::SCOPE_SCORE, $body['scope']);
         $this->assertTrue(token_service::check_bearer('Bearer ' . $body['access_token'], [token_service::SCOPE_SCORE]));
-        $this->assertFalse(token_service::check_bearer('Bearer ' . $body['access_token'],
-            [token_service::SCOPE_RESULT_READONLY]));
+        $this->assertFalse(token_service::check_bearer(
+            'Bearer ' . $body['access_token'],
+            [token_service::SCOPE_RESULT_READONLY]
+        ));
         $this->assertFalse(token_service::check_bearer('Bearer nonsense', [token_service::SCOPE_SCORE]));
     }
 

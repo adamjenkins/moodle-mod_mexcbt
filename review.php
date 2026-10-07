@@ -54,8 +54,13 @@ if ($deploymentid === null) {
     mexcbt_refuse_launch($context, 'nodeployment', $viewurl);
 }
 
-$request = \mod_mexcbt\local\login_request::create_resource_link($mexcbt, (int) $cm->id, (int) $USER->id, $deploymentid,
-    $userid);
+$request = \mod_mexcbt\local\login_request::create_resource_link(
+    $mexcbt,
+    (int) $cm->id,
+    (int) $USER->id,
+    $deploymentid,
+    $userid
+);
 
 \mod_mexcbt\event\review_launched::create([
     'context' => $context,
@@ -63,5 +68,10 @@ $request = \mod_mexcbt\local\login_request::create_resource_link($mexcbt, (int) 
     'relateduserid' => $userid,
 ])->trigger();
 
-mexcbt_output_autopost($request['url'], $request['params'], $context,
-    new moodle_url('/mod/mexcbt/review.php', ['id' => $cm->id, 'userid' => $userid]), $viewurl);
+mexcbt_output_autopost(
+    $request['url'],
+    $request['params'],
+    $context,
+    new moodle_url('/mod/mexcbt/review.php', ['id' => $cm->id, 'userid' => $userid]),
+    $viewurl
+);

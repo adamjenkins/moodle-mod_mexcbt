@@ -36,30 +36,83 @@ if ($ADMIN->fulltree) {
         get_string('endpoint_ags', 'mod_mexcbt') . ': ' .
             html_writer::tag('code', s(\mod_mexcbt\platform::get_ags_base_url() . '/{contextId}/lineitems/{lineItemId}')),
     ]);
-    $settings->add(new admin_setting_heading('mod_mexcbt/platformheading',
+    $settings->add(new admin_setting_heading(
+        'mod_mexcbt/platformheading',
         get_string('settings:platform', 'mod_mexcbt'),
-        get_string('settings:platform_desc', 'mod_mexcbt') . $endpoints));
+        get_string('settings:platform_desc', 'mod_mexcbt') . $endpoints
+    ));
 
-    $settings->add(new admin_setting_heading('mod_mexcbt/registrationheading',
-        get_string('settings:registration', 'mod_mexcbt'), get_string('settings:registration_desc', 'mod_mexcbt')));
+    $settings->add(new admin_setting_heading(
+        'mod_mexcbt/registrationheading',
+        get_string('settings:registration', 'mod_mexcbt'),
+        get_string('settings:registration_desc', 'mod_mexcbt')
+    ));
 
-    $settings->add(new admin_setting_configtext('mod_mexcbt/issuer',
-        get_string('issuer', 'mod_mexcbt'), get_string('issuer_desc', 'mod_mexcbt'), $CFG->wwwroot, PARAM_URL, 60));
-    $settings->add(new admin_setting_configtext('mod_mexcbt/clientid',
-        get_string('clientid', 'mod_mexcbt'), get_string('clientid_desc', 'mod_mexcbt'), '', PARAM_RAW_TRIMMED, 40));
-    $settings->add(new admin_setting_configtext('mod_mexcbt/portalid',
-        get_string('portalid', 'mod_mexcbt'), get_string('portalid_desc', 'mod_mexcbt'), '', PARAM_RAW_TRIMMED, 40));
-    $settings->add(new admin_setting_configtext('mod_mexcbt/loginurl',
-        get_string('loginurl', 'mod_mexcbt'), get_string('loginurl_desc', 'mod_mexcbt'), '', PARAM_URL, 60));
-    $settings->add(new admin_setting_configtextarea('mod_mexcbt/redirecturis',
-        get_string('redirecturis', 'mod_mexcbt'), get_string('redirecturis_desc', 'mod_mexcbt'), '', PARAM_RAW_TRIMMED, 60, 4));
-    $settings->add(new admin_setting_configtext('mod_mexcbt/deeplinkurl',
-        get_string('deeplinkurl', 'mod_mexcbt'), get_string('deeplinkurl_desc', 'mod_mexcbt'), '', PARAM_URL, 60));
-    $settings->add(new admin_setting_configtext('mod_mexcbt/tooljwksurl',
-        get_string('tooljwksurl', 'mod_mexcbt'), get_string('tooljwksurl_desc', 'mod_mexcbt'), '', PARAM_URL, 60));
-    $settings->add(new admin_setting_configselect('mod_mexcbt/customencoding',
-        get_string('customencoding', 'mod_mexcbt'), get_string('customencoding_desc', 'mod_mexcbt'), 'json', [
+    $settings->add(new admin_setting_configtext(
+        'mod_mexcbt/issuer',
+        get_string('issuer', 'mod_mexcbt'),
+        get_string('issuer_desc', 'mod_mexcbt'),
+        $CFG->wwwroot,
+        PARAM_URL,
+        60
+    ));
+    $settings->add(new admin_setting_configtext(
+        'mod_mexcbt/clientid',
+        get_string('clientid', 'mod_mexcbt'),
+        get_string('clientid_desc', 'mod_mexcbt'),
+        '',
+        PARAM_RAW_TRIMMED,
+        40
+    ));
+    $settings->add(new admin_setting_configtext(
+        'mod_mexcbt/portalid',
+        get_string('portalid', 'mod_mexcbt'),
+        get_string('portalid_desc', 'mod_mexcbt'),
+        '',
+        PARAM_RAW_TRIMMED,
+        40
+    ));
+    $settings->add(new admin_setting_configtext(
+        'mod_mexcbt/loginurl',
+        get_string('loginurl', 'mod_mexcbt'),
+        get_string('loginurl_desc', 'mod_mexcbt'),
+        '',
+        PARAM_URL,
+        60
+    ));
+    $settings->add(new admin_setting_configtextarea(
+        'mod_mexcbt/redirecturis',
+        get_string('redirecturis', 'mod_mexcbt'),
+        get_string('redirecturis_desc', 'mod_mexcbt'),
+        '',
+        PARAM_RAW_TRIMMED,
+        60,
+        4
+    ));
+    $settings->add(new admin_setting_configtext(
+        'mod_mexcbt/deeplinkurl',
+        get_string('deeplinkurl', 'mod_mexcbt'),
+        get_string('deeplinkurl_desc', 'mod_mexcbt'),
+        '',
+        PARAM_URL,
+        60
+    ));
+    $settings->add(new admin_setting_configtext(
+        'mod_mexcbt/tooljwksurl',
+        get_string('tooljwksurl', 'mod_mexcbt'),
+        get_string('tooljwksurl_desc', 'mod_mexcbt'),
+        '',
+        PARAM_URL,
+        60
+    ));
+    $settings->add(new admin_setting_configselect(
+        'mod_mexcbt/customencoding',
+        get_string('customencoding', 'mod_mexcbt'),
+        get_string('customencoding_desc', 'mod_mexcbt'),
+        'json',
+        [
             'json' => get_string('customencoding_json', 'mod_mexcbt'),
             'string' => get_string('customencoding_string', 'mod_mexcbt'),
-        ]));
+        ]
+    ));
 }

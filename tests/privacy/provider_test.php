@@ -123,8 +123,11 @@ final class provider_test extends provider_testcase {
 
     public function test_delete_data_for_users(): void {
         global $DB;
-        provider::delete_data_for_users(new approved_userlist($this->context, 'mod_mexcbt',
-            [$this->student2->id, $this->teacher->id]));
+        provider::delete_data_for_users(new approved_userlist(
+            $this->context,
+            'mod_mexcbt',
+            [$this->student2->id, $this->teacher->id]
+        ));
         $this->assertFalse($DB->record_exists('mexcbt_grade', ['userid' => $this->student2->id]));
         $this->assertFalse($DB->record_exists('mexcbt_launch', ['userid' => $this->teacher->id]));
         $this->assertTrue($DB->record_exists('mexcbt_grade', ['userid' => $this->student1->id]));

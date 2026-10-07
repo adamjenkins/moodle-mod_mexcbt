@@ -47,7 +47,8 @@ $pageurl = new moodle_url('/mod/mexcbt/deeplink.php', ['course' => $course->id, 
 $courseurl = course_get_url($course, $sectionnum);
 
 // The activity chooser link carries no sesskey: ask for a click first.
-if (!confirm_sesskey()) {
+$sesskey = optional_param('sesskey', '', PARAM_RAW);
+if ($sesskey === '' || !confirm_sesskey($sesskey)) {
     $PAGE->set_url($pageurl);
     $PAGE->set_context($context);
     $PAGE->set_pagelayout('incourse');
@@ -55,10 +56,16 @@ if (!confirm_sesskey()) {
     $PAGE->set_heading(format_string($course->fullname, true, ['context' => $context]));
     echo $OUTPUT->header();
     echo $OUTPUT->heading(get_string('selecttest', 'mod_mexcbt'));
-    echo $OUTPUT->confirm(get_string('selecttest_desc', 'mod_mexcbt'),
-        new single_button(new moodle_url($pageurl, ['sesskey' => sesskey()]), get_string('selecttestbutton', 'mod_mexcbt'),
-            'post', single_button::BUTTON_PRIMARY),
-        $courseurl);
+    echo $OUTPUT->confirm(
+        get_string('selecttest_desc', 'mod_mexcbt'),
+        new single_button(
+            new moodle_url($pageurl, ['sesskey' => sesskey()]),
+            get_string('selecttestbutton', 'mod_mexcbt'),
+            'post',
+            single_button::BUTTON_PRIMARY
+        ),
+        $courseurl
+    );
     echo $OUTPUT->footer();
     die();
 }

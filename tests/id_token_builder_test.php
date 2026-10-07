@@ -107,8 +107,13 @@ final class id_token_builder_test extends \advanced_testcase {
      */
     private function build_resource_link(\stdClass $user, ?int $examineeid = null): array {
         $this->setUser($user);
-        $request = login_request::create_resource_link($this->mexcbt, (int) $this->mexcbt->cmid, (int) $user->id,
-            'S_' . test_helper::SCHOOL_CODE, $examineeid);
+        $request = login_request::create_resource_link(
+            $this->mexcbt,
+            (int) $this->mexcbt->cmid,
+            (int) $user->id,
+            'S_' . test_helper::SCHOOL_CODE,
+            $examineeid
+        );
         return id_token_builder::build_for_launch($request['launch'], 'nonce-1');
     }
 
@@ -173,8 +178,11 @@ final class id_token_builder_test extends \advanced_testcase {
 
     public function test_deep_linking_request_matches_appendix7(): void {
         $this->setUser($this->teacher);
-        $request = login_request::create_deep_linking((int) $this->course->id, (int) $this->teacher->id,
-            'S_' . test_helper::SCHOOL_CODE);
+        $request = login_request::create_deep_linking(
+            (int) $this->course->id,
+            (int) $this->teacher->id,
+            'S_' . test_helper::SCHOOL_CODE
+        );
         $claims = id_token_builder::build_for_launch($request['launch'], 'nonce-dl');
         $fixture = $this->fixture('v6-appx7_p146_mexcbt-deeplinking-request_id-token-payload.json');
         $actual = array_keys($claims);

@@ -48,13 +48,20 @@ final class grade_writer {
             $usersql = ' AND userid = :userid';
             $params['userid'] = $userid;
         }
-        $rs = $DB->get_recordset_select('mexcbt_score',
+        $rs = $DB->get_recordset_select(
+            'mexcbt_score',
             "mexcbtid = :mexcbtid AND gradingprogress = :gp AND scoregiven IS NOT NULL" . $usersql,
-            $params, 'userid ASC, id ASC', 'id, userid, scoregiven, scoremaximum, timecreated');
+            $params,
+            'userid ASC, id ASC',
+            'id, userid, scoregiven, scoremaximum, timecreated'
+        );
         $grades = [];
         foreach ($rs as $row) {
-            $value = self::scale($mexcbt, (float) $row->scoregiven,
-                $row->scoremaximum === null ? null : (float) $row->scoremaximum);
+            $value = self::scale(
+                $mexcbt,
+                (float) $row->scoregiven,
+                $row->scoremaximum === null ? null : (float) $row->scoremaximum
+            );
             $uid = (int) $row->userid;
             $current = $grades[$uid] ?? null;
             if ($current === null || $mexcbt->gradepolicy !== self::POLICY_HIGHEST || $value > $current->rawgrade) {

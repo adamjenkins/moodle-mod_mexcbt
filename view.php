@@ -55,8 +55,10 @@ if ($canattempt) {
 $mygrade = $DB->get_record('mexcbt_grade', ['mexcbtid' => $mexcbt->id, 'userid' => $USER->id]) ?: null;
 $mygradebook = null;
 $gradinginfo = grade_get_grades($course->id, 'mod', 'mexcbt', $mexcbt->id, $USER->id);
-if (!empty($gradinginfo->items[0]->grades[$USER->id]) && $gradinginfo->items[0]->grades[$USER->id]->grade !== null
-        && empty($gradinginfo->items[0]->grades[$USER->id]->hidden)) {
+if (
+    !empty($gradinginfo->items[0]->grades[$USER->id]) && $gradinginfo->items[0]->grades[$USER->id]->grade !== null
+        && empty($gradinginfo->items[0]->grades[$USER->id]->hidden)
+) {
     $mygradebook = (float) $gradinginfo->items[0]->grades[$USER->id]->grade;
 }
 
@@ -66,14 +68,22 @@ if (has_capability('mod/mexcbt:viewresults', $context)) {
     $grades = [];
     if ($users) {
         [$insql, $inparams] = $DB->get_in_or_equal(array_keys($users), SQL_PARAMS_NAMED);
-        $records = $DB->get_records_select('mexcbt_grade', "mexcbtid = :mexcbtid AND userid $insql",
-            ['mexcbtid' => $mexcbt->id] + $inparams);
+        $records = $DB->get_records_select(
+            'mexcbt_grade',
+            "mexcbtid = :mexcbtid AND userid $insql",
+            ['mexcbtid' => $mexcbt->id] + $inparams
+        );
         foreach ($records as $record) {
             $grades[$record->userid] = $record;
         }
     }
-    $reviewlist = new \mod_mexcbt\output\review_list($mexcbt, $cm, $users, $grades,
-        has_capability('mod/mexcbt:review', $context));
+    $reviewlist = new \mod_mexcbt\output\review_list(
+        $mexcbt,
+        $cm,
+        $users,
+        $grades,
+        has_capability('mod/mexcbt:review', $context)
+    );
 }
 
 $page = new \mod_mexcbt\output\view_page($mexcbt, $cm, $canattempt, $blocked, $mygrade, $mygradebook, $reviewlist);

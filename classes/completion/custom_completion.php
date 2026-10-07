@@ -37,8 +37,11 @@ class custom_completion extends activity_custom_completion {
     public function get_state(string $rule): int {
         global $DB;
         $this->validate_rule($rule);
-        $progress = $DB->get_field('mexcbt_grade', 'activityprogress',
-            ['mexcbtid' => $this->cm->instance, 'userid' => $this->userid]);
+        $progress = $DB->get_field(
+            'mexcbt_grade',
+            'activityprogress',
+            ['mexcbtid' => $this->cm->instance, 'userid' => $this->userid]
+        );
         return in_array($progress, ['Submitted', 'Completed'], true) ? COMPLETION_COMPLETE : COMPLETION_INCOMPLETE;
     }
 

@@ -57,8 +57,11 @@ final class deeplink_response_test extends \advanced_testcase {
         $this->course = $gen->create_course();
         $this->teacher = $gen->create_user();
         $gen->enrol_user($this->teacher->id, $this->course->id, 'editingteacher');
-        $this->launch = login_request::create_deep_linking((int) $this->course->id, (int) $this->teacher->id,
-            'S_' . test_helper::SCHOOL_CODE)['launch'];
+        $this->launch = login_request::create_deep_linking(
+            (int) $this->course->id,
+            (int) $this->teacher->id,
+            'S_' . test_helper::SCHOOL_CODE
+        )['launch'];
     }
 
     /**
@@ -112,8 +115,10 @@ final class deeplink_response_test extends \advanced_testcase {
     }
 
     public function test_valid_response(): void {
-        $result = (new deeplink_response($this->tool->jwt_helper()))->process($this->tool->sign($this->payload()),
-            (int) $this->teacher->id);
+        $result = (new deeplink_response($this->tool->jwt_helper()))->process(
+            $this->tool->sign($this->payload()),
+            (int) $this->teacher->id
+        );
         $this->assertEquals($this->launch->id, $result['launch']->id);
         $this->assertCount(1, $result['items']);
         $this->assertSame('Test 1', $result['items'][0]['title']);
@@ -170,8 +175,10 @@ final class deeplink_response_test extends \advanced_testcase {
     public function test_create_activities(): void {
         global $DB;
         $this->setAdminUser();
-        $result = (new deeplink_response($this->tool->jwt_helper()))->process($this->tool->sign($this->payload()),
-            (int) $this->teacher->id);
+        $result = (new deeplink_response($this->tool->jwt_helper()))->process(
+            $this->tool->sign($this->payload()),
+            (int) $this->teacher->id
+        );
         $cmids = deeplink_response::create_activities($this->course, 0, $result['items']);
         $this->assertCount(1, $cmids);
         $cm = get_coursemodule_from_id('mexcbt', $cmids[0], 0, false, MUST_EXIST);

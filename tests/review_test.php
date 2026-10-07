@@ -72,8 +72,11 @@ final class review_test extends \advanced_testcase {
         $user = $gen->create_user();
         $gen->enrol_user($user->id, $course->id, 'student');
         $mgen = $gen->get_plugin_generator('mod_mexcbt');
-        $grade = $mgen->create_score((int) $mexcbt->id, (int) $user->id,
-            ['activityprogress' => 'Submitted', 'gradingprogress' => 'Pending', 'scoregiven' => null]);
+        $grade = $mgen->create_score(
+            (int) $mexcbt->id,
+            (int) $user->id,
+            ['activityprogress' => 'Submitted', 'gradingprogress' => 'Pending', 'scoregiven' => null]
+        );
         $record = $DB->get_record('mexcbt', ['id' => $mexcbt->id]);
         $this->assertFalse(review::is_available($record, $grade));
         $grade = $mgen->create_score((int) $mexcbt->id, (int) $user->id, ['activityprogress' => 'Completed']);

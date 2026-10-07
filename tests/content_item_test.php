@@ -87,8 +87,10 @@ final class content_item_test extends \advanced_testcase {
         $this->resetAfterTest();
         $object = content_item::parse($this->item($this->metadata()));
         $string = content_item::parse($this->item(json_encode($this->metadata())));
-        foreach (['deliveryid', 'reviewable', 'reviewurl', 'reviewstatuses', 'reviewcustom', 'maxattempts',
-                'academicstandardcodes'] as $field) {
+        foreach (
+            ['deliveryid', 'reviewable', 'reviewurl', 'reviewstatuses', 'reviewcustom', 'maxattempts',
+                'academicstandardcodes'] as $field
+        ) {
             $this->assertSame($object->$field, $string->$field, $field);
         }
     }
@@ -128,7 +130,8 @@ final class content_item_test extends \advanced_testcase {
     public function test_extract_delivery_id(): void {
         $this->assertSame(self::DELIVERY, content_item::extract_delivery_id(
             'https://cbt.mexcbt.mext.go.jp/ltiDeliveryProvider/DeliveryTool/launch1p3?delivery=' .
-            'http%3A%2F%2Fcbt.mexcbt.mext.go.jp%2Ftao.rdf%23ib382caa454690ac9eabe518fed484d9755'));
+            'http%3A%2F%2Fcbt.mexcbt.mext.go.jp%2Ftao.rdf%23ib382caa454690ac9eabe518fed484d9755'
+        ));
         $this->assertNull(content_item::extract_delivery_id('https://cbt.example/launch'));
         $this->assertSame('a b', content_item::extract_delivery_id('https://cbt.example/launch?x=1&delivery=a%20b'));
     }

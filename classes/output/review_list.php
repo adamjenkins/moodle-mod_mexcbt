@@ -76,8 +76,10 @@ class review_list implements renderable, templatable {
                     : get_string('progress_none', 'mod_mexcbt'),
                 'score' => $score,
                 'reviewavailable' => $available,
-                'reviewurl' => $available ? (new \moodle_url('/mod/mexcbt/review.php',
-                    ['id' => $this->cm->id, 'userid' => $user->id, 'sesskey' => sesskey()]))->out(false) : '',
+                'reviewurl' => $available ? (new \moodle_url(
+                    '/mod/mexcbt/review.php',
+                    ['id' => $this->cm->id, 'userid' => $user->id, 'sesskey' => sesskey()]
+                ))->out(false) : '',
             ];
         }
         return [

@@ -61,8 +61,10 @@ final class content_item {
         $out->deliveryid = self::extract_delivery_id($url);
 
         $out->grade = 100;
-        if (isset($item['lineItem']['scoreMaximum']) && is_numeric($item['lineItem']['scoreMaximum'])
-                && (float) $item['lineItem']['scoreMaximum'] > 0) {
+        if (
+            isset($item['lineItem']['scoreMaximum']) && is_numeric($item['lineItem']['scoreMaximum'])
+                && (float) $item['lineItem']['scoreMaximum'] > 0
+        ) {
             $out->grade = (float) $item['lineItem']['scoreMaximum'];
         }
 

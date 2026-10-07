@@ -51,5 +51,10 @@ $request = \mod_mexcbt\local\login_request::create_resource_link($mexcbt, (int) 
     'relateduserid' => $USER->id,
 ])->trigger();
 
-mexcbt_output_autopost($request['url'], $request['params'], $context,
-    new moodle_url('/mod/mexcbt/launch.php', ['id' => $cm->id]), $viewurl);
+mexcbt_output_autopost(
+    $request['url'],
+    $request['params'],
+    $context,
+    new moodle_url('/mod/mexcbt/launch.php', ['id' => $cm->id]),
+    $viewurl
+);

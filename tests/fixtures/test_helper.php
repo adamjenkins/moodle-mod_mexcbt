@@ -28,33 +28,6 @@ namespace mod_mexcbt\tests;
 use Firebase\JWT\JWT;
 
 /**
- * A jwt_helper whose JWKS comes from the test instead of HTTP.
- */
-class stub_jwt_helper extends \mod_mexcbt\local\jwt_helper {
-    /** @var string JWKS JSON. */
-    private string $jwks;
-
-    /**
-     * Constructor.
-     *
-     * @param string $jwks JWKS JSON
-     */
-    public function __construct(string $jwks) {
-        parent::__construct('https://mexcbt.example/.well-known/jwks.json');
-        $this->jwks = $jwks;
-    }
-
-    /**
-     * Return the stub JWKS.
-     *
-     * @return string
-     */
-    protected function fetch_jwks(): string {
-        return $this->jwks;
-    }
-}
-
-/**
  * Helpers: a fake MEXCBT tool key, the registration, identity users.
  */
 class test_helper {
@@ -130,8 +103,12 @@ class test_helper {
      * @param string|null $schoolcode
      * @return \stdClass
      */
-    public static function create_identity_user(\testing_data_generator $generator, string $uuid, string $role = 'student',
-            ?string $schoolcode = self::SCHOOL_CODE): \stdClass {
+    public static function create_identity_user(
+        \testing_data_generator $generator,
+        string $uuid,
+        string $role = 'student',
+        ?string $schoolcode = self::SCHOOL_CODE
+    ): \stdClass {
         $user = $generator->create_user();
         \ltisource_eportal\identity::assign_uuid((int) $user->id, $uuid, \ltisource_eportal\identity::SOURCE_ADMIN);
         $profile = [\ltisource_eportal\user_profile::FIELD_ROLE => $role];

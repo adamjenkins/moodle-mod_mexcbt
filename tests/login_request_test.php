@@ -53,8 +53,10 @@ final class login_request_test extends \advanced_testcase {
         $request = login_request::create_resource_link($mexcbt, (int) $mexcbt->cmid, (int) $student->id, $deploymentid);
         $params = $request['params'];
         $this->assertSame('https://mexcbt.example/lti/login', $request['url']);
-        $this->assertSame(['iss', 'login_hint', 'target_link_uri', 'lti_message_hint', 'lti_deployment_id', 'client_id'],
-            array_keys($params));
+        $this->assertSame(
+            ['iss', 'login_hint', 'target_link_uri', 'lti_message_hint', 'lti_deployment_id', 'client_id'],
+            array_keys($params)
+        );
         $this->assertSame('https://portal.example', $params['iss']);
         $this->assertSame(test_helper::CLIENT_ID, $params['client_id']);
         $this->assertSame($mexcbt->targetlinkuri, $params['target_link_uri']);

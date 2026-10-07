@@ -122,8 +122,10 @@ class jwt_helper {
         $body = $curl->get($this->jwksurl);
         $info = $curl->get_info();
         $status = (int) ($info['http_code'] ?? 0);
-        if ($curl->get_errno() || ($status !== 0 && $status !== 200) || !is_string($body) ||
-                !is_array(json_decode($body, true))) {
+        if (
+            $curl->get_errno() || ($status !== 0 && $status !== 200) || !is_string($body) ||
+                !is_array(json_decode($body, true))
+        ) {
             debugging('mod_mexcbt: JWKS fetch failed: ' . $curl->error . ' HTTP ' . $status, DEBUG_DEVELOPER);
             throw new \moodle_exception('error:mexcbtunavailable', 'mod_mexcbt');
         }

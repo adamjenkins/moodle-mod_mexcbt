@@ -41,7 +41,6 @@ class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
-
     /**
      * Describe the stored and transmitted data.
      *
@@ -102,8 +101,10 @@ class provider implements
                    JOIN {modules} md ON md.id = cm.module AND md.name = 'mexcbt'";
         $params = ['ctxlevel' => CONTEXT_MODULE, 'userid' => $userid];
         foreach (['mexcbt_grade', 'mexcbt_score'] as $table) {
-            $contextlist->add_from_sql($base . " JOIN {{$table}} t ON t.mexcbtid = cm.instance WHERE t.userid = :userid",
-                $params);
+            $contextlist->add_from_sql(
+                $base . " JOIN {{$table}} t ON t.mexcbtid = cm.instance WHERE t.userid = :userid",
+                $params
+            );
         }
         $contextlist->add_from_sql($base . " JOIN {mexcbt_launch} l ON l.cmid = cm.id
                 WHERE l.userid = :userid OR l.examineeid = :userid2", $params + ['userid2' => $userid]);
@@ -125,12 +126,22 @@ class provider implements
         $join = "JOIN {course_modules} cm ON cm.id = :cmid
                  JOIN {modules} md ON md.id = cm.module AND md.name = :modname";
         foreach (['mexcbt_grade', 'mexcbt_score'] as $table) {
-            $userlist->add_from_sql('userid', "SELECT t.userid FROM {{$table}} t $join WHERE t.mexcbtid = cm.instance",
-                $params);
+            $userlist->add_from_sql(
+                'userid',
+                "SELECT t.userid FROM {{$table}} t $join WHERE t.mexcbtid = cm.instance",
+                $params
+            );
         }
-        $userlist->add_from_sql('userid', "SELECT userid FROM {mexcbt_launch} WHERE cmid = :cmid", ['cmid' => $context->instanceid]);
-        $userlist->add_from_sql('examineeid', "SELECT examineeid FROM {mexcbt_launch} WHERE cmid = :cmid AND examineeid IS NOT NULL",
-            ['cmid' => $context->instanceid]);
+        $userlist->add_from_sql(
+            'userid',
+            "SELECT userid FROM {mexcbt_launch} WHERE cmid = :cmid",
+            ['cmid' => $context->instanceid]
+        );
+        $userlist->add_from_sql(
+            'examineeid',
+            "SELECT examineeid FROM {mexcbt_launch} WHERE cmid = :cmid AND examineeid IS NOT NULL",
+            ['cmid' => $context->instanceid]
+        );
     }
 
     /**
@@ -149,8 +160,11 @@ class provider implements
             }
             $grade = $DB->get_record('mexcbt_grade', ['mexcbtid' => $instance->id, 'userid' => $userid]);
             $scores = $DB->get_records('mexcbt_score', ['mexcbtid' => $instance->id, 'userid' => $userid], 'id ASC');
-            $launches = $DB->get_records_select('mexcbt_launch', 'cmid = :cmid AND (userid = :u1 OR examineeid = :u2)',
-                ['cmid' => $context->instanceid, 'u1' => $userid, 'u2' => $userid]);
+            $launches = $DB->get_records_select(
+                'mexcbt_launch',
+                'cmid = :cmid AND (userid = :u1 OR examineeid = :u2)',
+                ['cmid' => $context->instanceid, 'u1' => $userid, 'u2' => $userid]
+            );
             if (!$grade && !$scores && !$launches) {
                 continue;
             }
@@ -251,8 +265,11 @@ class provider implements
         $DB->delete_records_select('mexcbt_score', "mexcbtid = :mexcbtid AND userid $insql", $params + ['mexcbtid' => $mexcbtid]);
         $DB->delete_records_select('mexcbt_grade', "mexcbtid = :mexcbtid AND userid $insql", $params + ['mexcbtid' => $mexcbtid]);
         [$insql2, $params2] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'ex');
-        $DB->delete_records_select('mexcbt_launch', "cmid = :cmid AND (userid $insql OR examineeid $insql2)",
-            $params + $params2 + ['cmid' => $cmid]);
+        $DB->delete_records_select(
+            'mexcbt_launch',
+            "cmid = :cmid AND (userid $insql OR examineeid $insql2)",
+            $params + $params2 + ['cmid' => $cmid]
+        );
     }
 
     /**

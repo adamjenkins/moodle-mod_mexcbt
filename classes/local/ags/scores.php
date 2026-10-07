@@ -55,8 +55,10 @@ final class scores {
         $timestamp = $score['timestamp'] ?? null;
         $activity = $score['activityProgress'] ?? null;
         $grading = $score['gradingProgress'] ?? null;
-        if (!is_string($uuid) || !is_string($timestamp) || !in_array($activity, util::ACTIVITY_PROGRESS, true)
-                || !in_array($grading, util::GRADING_PROGRESS, true)) {
+        if (
+            !is_string($uuid) || !is_string($timestamp) || !in_array($activity, util::ACTIVITY_PROGRESS, true)
+                || !in_array($grading, util::GRADING_PROGRESS, true)
+        ) {
             return response::error(400, 'invalid_score');
         }
         $timeus = util::timestamp_to_us($timestamp);
