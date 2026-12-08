@@ -26,7 +26,7 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/mexcbt/tests/fixtures/test_helper.php');
 
 /**
- * Login initiation: lti_deployment_id equals the id_token claim (RELATIONS.md sections 2.3, 4.2).
+ * Login initiation: lti_deployment_id equals the id_token claim (LTI 1.3 Core §4.1.2).
  *
  * @package    mod_mexcbt
  * @category   test

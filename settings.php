@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Admin settings: the site's MEXCBT registration (dev-docs/gakushu-e-portal/RELATIONS.md section 4.1).
+ * Admin settings: the site's MEXCBT registration and the values to give MEXCBT.
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

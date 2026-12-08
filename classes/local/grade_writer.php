@@ -19,7 +19,7 @@ namespace mod_mexcbt\local;
 /**
  * Computes gradebook grades from the stored AGS scores.
  *
- * Rules (dev-docs/gakushu-e-portal/RELATIONS.md section 4.7): only FullyGraded scores with a
+ * Rules (AGS 2.0 §3.4 score service): only FullyGraded scores with a
  * scoreGiven count; the grade is scoreGiven / scoreMaximum * activity grade; with the policy
  * "highest" a lower score never lowers the grade, with "latest" the last accepted score wins.
  *

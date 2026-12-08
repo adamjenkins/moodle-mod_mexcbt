@@ -18,7 +18,7 @@ namespace mod_mexcbt\local;
 
 /**
  * Review availability (テスト結果レビュー), computed on read from the DL metadata and the latest
- * AGS activityProgress [SPEC DL-4; V6 p.53].
+ * AGS activityProgress (V6 p.53).
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

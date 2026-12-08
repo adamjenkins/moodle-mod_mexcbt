@@ -22,8 +22,8 @@ use mod_mexcbt\platform;
  * Builds the OIDC third-party login initiation sent to MEXCBT, and records the launch state.
  *
  * Unlike mod_lti (lti_build_login_request() hard-codes lti_deployment_id = type id), the
- * lti_deployment_id sent here is the same value the id_token claim will carry
- * (dev-docs/gakushu-e-portal/RELATIONS.md sections 2.3 and 4.2).
+ * lti_deployment_id sent here is the same value the id_token claim will carry (LTI 1.3 Core §4.1.2:
+ * lti_deployment_id, when sent, equals the deployment_id claim of the coming launch).
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -99,7 +99,7 @@ final class login_request {
     }
 
     /**
-     * The login initiation parameters [INTL 2.1].
+     * The login initiation parameters (1EdTech Security Framework 1.0 §5.1.1, LTI 1.3 Core §4.1).
      *
      * @param \stdClass $launch the mexcbt_launch record
      * @param string $targetlinkuri

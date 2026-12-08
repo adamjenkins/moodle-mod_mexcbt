@@ -25,7 +25,7 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/mexcbt/tests/fixtures/test_helper.php');
 
 /**
- * AGS token endpoint: client assertion checks, jti replay, scopes (RELATIONS.md section 4.2).
+ * AGS token endpoint: client assertion checks, jti replay, scopes (RFC 7523 §3).
  *
  * @package    mod_mexcbt
  * @category   test

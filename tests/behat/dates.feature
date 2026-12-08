@@ -1,6 +1,6 @@
 @mod @mod_mexcbt
 Feature: MEXCBT test window and retake flag
-  In order to give tests on the right day (受検日, SPEC SR-2)
+  In order to give tests on the right day (受検日, V6 p.45)
   As a teacher
   I need students to be unable to start a test outside its window
 

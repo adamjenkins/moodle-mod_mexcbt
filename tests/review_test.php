@@ -19,7 +19,7 @@ namespace mod_mexcbt;
 use mod_mexcbt\local\review;
 
 /**
- * Review availability vs reviewstatuses [SPEC DL-4; V6 p.53].
+ * Review availability vs reviewstatuses (V6 p.53).
  *
  * @package    mod_mexcbt
  * @category   test

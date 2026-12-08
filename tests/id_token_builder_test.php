@@ -26,7 +26,7 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/mexcbt/tests/fixtures/test_helper.php');
 
 /**
- * id_token payloads compared with 資料5/6/7 key by key (RELATIONS.md section 4.3).
+ * id_token payloads compared with 資料5/6/7 (V6 p.143-146) key by key.
  *
  * @package    mod_mexcbt
  * @category   test
@@ -156,7 +156,7 @@ final class id_token_builder_test extends \advanced_testcase {
         $this->assertSame(self::TEACHER_UUID, $claims['sub']);
         $this->assertEqualsCanonicalizing($fixture[self::P . '/claim/roles'], $claims[self::P . '/claim/roles']);
         $this->assertSame($this->mexcbt->reviewurl, $claims[self::P . '/claim/target_link_uri']);
-        // The same lineitem as the test launch [SPEC AGS-2].
+        // The same lineitem as the test launch (V6 p.55).
         $key = 'https://purl.imsglobal.org/spec/lti-ags/claim/endpoint';
         $this->assertSame($test[$key]['lineitem'], $claims[$key]['lineitem']);
         $custom = (array) $claims[self::P . '/claim/custom'];

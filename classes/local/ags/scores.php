@@ -22,7 +22,7 @@ use mod_mexcbt\local\grade_writer;
 use mod_mexcbt\local\util;
 
 /**
- * AGS score service (POST {lineitem}/scores) [INTL 2.6; SPEC AGS-1].
+ * AGS score service (POST {lineitem}/scores) (AGS 2.0 §3.4; V6 p.54).
  *
  * userId is the examinee's UUID (the id_token sub), resolved through
  * \ltisource_eportal\identity::find_userid_by_uuid(). The gradable-user test adapts
@@ -92,7 +92,7 @@ final class scores {
         $now = time();
         $existing = $DB->get_record('mexcbt_grade', ['mexcbtid' => $mexcbt->id, 'userid' => $userid]);
         if ($existing && $timeus <= (int) $existing->scoretimeus) {
-            // The platform MUST NOT apply an update older than the stored one [INTL 2.6].
+            // The platform MUST NOT apply an update older than the stored one (AGS 2.0 §3.4.9).
             return response::error(409, 'stale_timestamp');
         }
 

@@ -5,7 +5,8 @@ Feature: Student launches a MEXCBT test (against eportal-mock-mexcbt)
   I need the launch to carry my UUID, full role URIs and the school deployment_id
 
   # Needs eportal-mock-mexcbt on MEXCBT_MOCK_URL (default http://127.0.0.1:8301), its platform.* config
-  # pointing at this site, and the site's curl security allowing the mock (RELATIONS.md section 7).
+  # pointing at this site, and the site's curl security allowing the mock
+  # (https://github.com/adamjenkins/eportal-mock-mexcbt).
 
   Background:
     Given the MEXCBT registration points at the mock

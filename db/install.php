@@ -23,7 +23,7 @@
  */
 
 /**
- * Generates the RSA 2048 platform key (RELATIONS.md section 4.1, D-9).
+ * Generates the RSA 2048 platform key pair (mod_mexcbt's own, separate from mod_lti's).
  *
  * @return bool
  */

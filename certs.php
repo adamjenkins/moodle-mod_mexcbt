@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Platform JWKS (public key of mod_mexcbt's own key pair, RELATIONS.md D-9).
+ * Platform JWKS (the public key of mod_mexcbt's own key pair, separate from mod_lti's).
  *
  * Adapted from mod/lti/certs.php.
  *

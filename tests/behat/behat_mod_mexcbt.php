@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Behat steps for mod_mexcbt against the eportal-mock-mexcbt app (RELATIONS.md section 7).
+ * Behat steps for mod_mexcbt against the eportal-mock-mexcbt app
+ * (https://github.com/adamjenkins/eportal-mock-mexcbt).
  *
  * The mock base URL comes from the MEXCBT_MOCK_URL environment variable (default
  * http://127.0.0.1:8301). Steps skip the scenario when the mock is not running.
@@ -72,7 +73,8 @@ class behat_mod_mexcbt extends behat_base {
             throw new SkippedException('eportal-mock-mexcbt is not running at ' . $this->mock_url());
         }
         $base = $this->mock_url();
-        // The Behat site starts with core's curl defaults, which block the loopback mock (owner decision 10).
+        // The Behat site starts with core's curl defaults, which block the loopback mock: keep core's other
+        // blocked ranges and allow the mock's port.
         $port = (string) (parse_url($base, PHP_URL_PORT) ?? 80);
         set_config('curlsecurityblockedhosts', "192.168.0.0/16\n10.0.0.0/8\n172.16.0.0/12\n0.0.0.0\n169.254.169.254\n0000::1");
         set_config('curlsecurityallowedport', "443\n80\n" . $port);

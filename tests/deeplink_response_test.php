@@ -27,7 +27,7 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/mexcbt/tests/fixtures/test_helper.php');
 
 /**
- * Deep Linking response verification (RELATIONS.md section 4.4).
+ * Deep Linking response verification (Deep Linking 2.0 §4.5, 1EdTech Security Framework 1.0 §5.2.2).
  *
  * @package    mod_mexcbt
  * @category   test

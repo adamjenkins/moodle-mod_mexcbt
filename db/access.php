@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Capabilities for mod_mexcbt (dev-docs/gakushu-e-portal/RELATIONS.md section 4.7).
+ * Capabilities for mod_mexcbt.
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

@@ -21,9 +21,9 @@ use Firebase\JWT\JWT;
 /**
  * Public platform API: MEXCBT registration values and the platform key.
  *
- * Contract: dev-docs/gakushu-e-portal/RELATIONS.md section 4.6. The key pair is mod_mexcbt's own
- * (D-9); tool_eportal_xapi signs study-log client assertions through sign_client_assertion() so the
- * same key pair serves LTI and study logs, as V6 requires [SPEC ML-5].
+ * A stable API for the sibling plugins of the suite. The key pair is mod_mexcbt's own (separate from
+ * mod_lti's); tool_eportal_xapi signs study-log client assertions through sign_client_assertion() so
+ * the same key pair serves LTI and study logs, as the standard model requires (V6 p.60-61).
  *
  * Key generation adapts mod_lti_verify_private_key() (mod/lti/upgradelib.php) and get_jwks() adapts
  * \mod_lti\local\ltiopenid\jwks_helper::get_jwks().
@@ -176,7 +176,7 @@ final class platform {
     }
 
     /**
-     * RS256 client assertion for MEXCBT services [SPEC ML-6; V6 p.61, p.64]:
+     * RS256 client assertion for MEXCBT services (V6 p.61, p.64):
      * iss = sub = get_issuer(), aud = $audience, iat, exp = iat + $lifetime, jti = random; header kid.
      *
      * @param string $audience the MEXCBT token endpoint URL
@@ -233,7 +233,7 @@ final class platform {
     }
 
     /**
-     * The AGS line item URL: base/{contextId}/lineitems/{lineItemId} [SPEC AGS-1].
+     * The AGS line item URL: base/{contextId}/lineitems/{lineItemId} (V6 p.54).
      *
      * @param int $courseid
      * @param string $lineitemid

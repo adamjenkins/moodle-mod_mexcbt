@@ -19,8 +19,8 @@ namespace mod_mexcbt;
 /**
  * Public read API for sibling plugins (report_eportal, block_eportal_home, tool_eportal_xapi).
  *
- * Contract: dev-docs/gakushu-e-portal/RELATIONS.md section 4.6. Raw data access only: this class does
- * not check capabilities; the caller checks capabilities and context before calling.
+ * A stable API for the sibling plugins of the suite. Raw data access only: this class does not check
+ * capabilities; the caller checks capabilities and context before calling.
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

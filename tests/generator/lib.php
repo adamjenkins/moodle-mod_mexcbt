@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Data generator for mod_mexcbt (RELATIONS.md section 10).
+ * Data generator for mod_mexcbt.
  *
  * @package    mod_mexcbt
  * @category   test

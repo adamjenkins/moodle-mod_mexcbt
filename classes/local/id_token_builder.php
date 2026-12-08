@@ -24,7 +24,7 @@ use mod_mexcbt\platform;
  * Builds the id_token payloads mod_mexcbt sends: test launch (資料5), review launch (資料6) and
  * Deep Linking request (資料7).
  *
- * Contract: dev-docs/gakushu-e-portal/RELATIONS.md section 4.3. Identity claims (sub, roles) come from
+ * Claims follow V6 p.52-55 and 資料5-7 (V6 p.143-146). Identity claims (sub, roles) come from
  * \ltisource_eportal\claim_builder with tool_policy::for_mexcbt(); deployment_id is the value stored at
  * login initiation, so the login parameter and the claim always agree.
  *
@@ -158,7 +158,7 @@ final class id_token_builder {
     }
 
     /**
-     * Payload of a Deep Linking request [資料7; SPEC DL-1..3].
+     * Payload of a Deep Linking request (資料7; V6 p.52).
      *
      * @param array $identity
      * @param string $issuer
@@ -217,7 +217,8 @@ final class id_token_builder {
      * Encode a custom map per the customencoding setting.
      *
      * 'json' keeps booleans and arrays as in 資料6; 'string' sends LTI-Core string values
-     * (booleans as "true"/"false", arrays comma-joined) [INTL 2.4, OPEN].
+     * (booleans as "true"/"false", arrays comma-joined). LTI 1.3 Core §5.4.6 expects strings, while the
+     * standard model sample sends JSON values, so which one MEXCBT accepts is still open.
      *
      * @param array $custom
      * @param string $encoding json|string

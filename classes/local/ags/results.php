@@ -20,7 +20,7 @@ use ltisource_eportal\identity;
 use mod_mexcbt\platform;
 
 /**
- * AGS results container (GET) [INTL 2.6]; userId values are the users' UUIDs.
+ * AGS results container (GET) (AGS 2.0 §3.3); userId values are the users' UUIDs.
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

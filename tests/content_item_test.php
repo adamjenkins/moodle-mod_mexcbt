@@ -19,7 +19,7 @@ namespace mod_mexcbt;
 use mod_mexcbt\local\content_item;
 
 /**
- * Tests for the Deep Linking content item parser (RELATIONS.md section 4.4, SPEC DL-4).
+ * Tests for the Deep Linking content item parser (MEXCBT metadata, V6 p.53-54).
  *
  * @package    mod_mexcbt
  * @category   test
@@ -32,7 +32,7 @@ final class content_item_test extends \advanced_testcase {
     private const DELIVERY = 'http://cbt.mexcbt.mext.go.jp/tao.rdf#ib382caa454690ac9eabe518fed484d9755';
 
     /**
-     * An item in the shape the mock emits (RELATIONS.md section 7.1).
+     * An item in the shape eportal-mock-mexcbt emits.
      *
      * @param mixed $metadata
      * @return array

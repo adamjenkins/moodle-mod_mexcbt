@@ -19,9 +19,9 @@ namespace mod_mexcbt\local;
 /**
  * Parses one Deep Linking ltiResourceLink content item from MEXCBT into activity fields.
  *
- * MEXCBT metadata rules: dev-docs/gakushu-e-portal/RELATIONS.md section 4.4 and SPEC DL-4 [V6 p.53-54].
- * The metadata under custom["https://mexcbt.mext.go.jp/lti/metadata"] is read as an object or as a
- * JSON-encoded string (the nesting is OPEN, SPEC V-3).
+ * MEXCBT metadata rules: V6 p.53-54. The metadata under custom["https://mexcbt.mext.go.jp/lti/metadata"]
+ * is read as an object or as a JSON-encoded string (the standard model names the fields but gives no
+ * sample of a Deep Linking response, so the exact nesting is not known).
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -73,7 +73,7 @@ final class content_item {
 
         $metadata = self::get_metadata($item);
 
-        // Key without a value = unlimited [SPEC DL-4].
+        // Key without a value = unlimited (V6 p.53).
         $out->maxattempts = null;
         if (isset($metadata['maxAttempts']) && is_numeric($metadata['maxAttempts']) && (int) $metadata['maxAttempts'] > 0) {
             $out->maxattempts = (int) $metadata['maxAttempts'];

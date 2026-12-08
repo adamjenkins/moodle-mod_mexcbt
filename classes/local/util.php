@@ -31,9 +31,9 @@ final class util {
     /** @var string Message type of a Deep Linking response. */
     public const MSG_DEEPLINKINGRESPONSE = 'LtiDeepLinkingResponse';
 
-    /** @var string[] Valid AGS activityProgress values [INTL 2.6]. */
+    /** @var string[] Valid AGS activityProgress values (AGS 2.0 §3.4.7). */
     public const ACTIVITY_PROGRESS = ['Initialized', 'Started', 'InProgress', 'Submitted', 'Completed'];
-    /** @var string[] Valid AGS gradingProgress values [INTL 2.6]. */
+    /** @var string[] Valid AGS gradingProgress values (AGS 2.0 §3.4.8). */
     public const GRADING_PROGRESS = ['FullyGraded', 'Pending', 'PendingManual', 'Failed', 'NotReady'];
 
     /**
@@ -113,7 +113,7 @@ final class util {
             if ((int) $existing->timeexpires >= time()) {
                 return false;
             }
-            // Reusable after exp [SPEC ML-6].
+            // Reusable after exp (V6 p.61).
             $DB->delete_records('mexcbt_jti', ['id' => $existing->id]);
         }
         try {

@@ -19,7 +19,7 @@ namespace mod_mexcbt\local\ags;
 use mod_mexcbt\platform;
 
 /**
- * AGS line item resource (GET) [INTL 2.6].
+ * AGS line item resource (GET) (AGS 2.0 §3.2).
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
