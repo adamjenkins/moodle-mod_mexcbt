@@ -148,4 +148,13 @@ final class token_service_test extends \advanced_testcase {
         $DB->set_field('mexcbt_token', 'timeexpires', time() - 1, ['tokenhash' => hash('sha256', $body['access_token'])]);
         $this->assertFalse(token_service::check_bearer('Bearer ' . $body['access_token'], [token_service::SCOPE_SCORE]));
     }
+
+    public function test_refused_when_module_disabled(): void {
+        global $DB;
+        \core\plugininfo\mod::enable_plugin('mexcbt', 0);
+        [$status, $body] = $this->issue($this->request());
+        $this->assertSame(403, $status);
+        $this->assertSame('access_denied', $body['error']);
+        $this->assertSame(0, $DB->count_records('mexcbt_token'));
+    }
 }

@@ -207,4 +207,14 @@ final class ags_scores_test extends \advanced_testcase {
         $this->assertSame(self::UUID, $rows[0]['userId']);
         $this->assertEquals(15, $rows[0]['resultScore']);
     }
+
+    public function test_scores_refused_when_module_disabled(): void {
+        global $DB;
+        $auth = $this->bearer();
+        \core\plugininfo\mod::enable_plugin('mexcbt', 0);
+        $response = $this->post([], $auth);
+        $this->assertSame(403, $response->status);
+        $this->assertFalse($DB->record_exists('mexcbt_grade', ['mexcbtid' => $this->mexcbt->id]));
+        $this->assertSame(0, $DB->count_records('mexcbt_score', ['mexcbtid' => $this->mexcbt->id]));
+    }
 }

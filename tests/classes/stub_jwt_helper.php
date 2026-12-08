@@ -31,6 +31,8 @@ namespace mod_mexcbt\tests;
 class stub_jwt_helper extends \mod_mexcbt\local\jwt_helper {
     /** @var string JWKS JSON. */
     private string $jwks;
+    /** @var int How many times the key set was fetched. */
+    public int $fetches = 0;
 
     /**
      * Constructor.
@@ -43,11 +45,12 @@ class stub_jwt_helper extends \mod_mexcbt\local\jwt_helper {
     }
 
     /**
-     * Return the stub JWKS.
+     * Return the stub JWKS and count the fetch.
      *
      * @return string
      */
     protected function fetch_jwks(): string {
+        $this->fetches++;
         return $this->jwks;
     }
 }

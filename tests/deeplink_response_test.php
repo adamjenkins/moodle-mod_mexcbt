@@ -191,4 +191,21 @@ final class deeplink_response_test extends \advanced_testcase {
         $this->assertMatchesRegularExpression('/^[0-9a-f-]{36}$/', $mexcbt->resourcelinkid);
         $this->assertSame([(int) $mexcbt->id], api::find_by_deliveryid('http://cbt.mock.local/tao.rdf#i0001'));
     }
+
+    public function test_create_activities_refused_when_module_disabled(): void {
+        global $DB;
+        $this->setAdminUser();
+        $result = (new deeplink_response($this->tool->jwt_helper()))->process(
+            $this->tool->sign($this->payload()),
+            (int) $this->teacher->id
+        );
+        \core\plugininfo\mod::enable_plugin('mexcbt', 0);
+        try {
+            deeplink_response::create_activities($this->course, 0, $result['items']);
+            $this->fail('Activities were created while the module is disabled');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('moduledisable', $e->errorcode);
+        }
+        $this->assertSame(0, $DB->count_records('mexcbt', ['course' => $this->course->id]));
+    }
 }

@@ -119,4 +119,93 @@ final class backup_restore_test extends \advanced_testcase {
         $this->assertNotSame($a->resourcelinkid, $b->resourcelinkid);
         $this->assertNotSame($a->lineitemid, $b->lineitemid);
     }
+
+    public function test_restore_sanitises_tampered_backup(): void {
+        global $CFG, $DB, $USER;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course();
+        $mexcbt = $gen->create_module('mexcbt', [
+            'course' => $course->id,
+            'reviewable' => 1,
+            'reviewurl' => 'https://cbt.example/review',
+            'reviewstatuses' => 'Completed',
+            'reviewcustom' => '{"custom_show_score":true}',
+        ]);
+        $student = $gen->create_user();
+        $gen->enrol_user($student->id, $course->id, 'student');
+        $gen->get_plugin_generator('mod_mexcbt')->create_score((int) $mexcbt->id, (int) $student->id, []);
+
+        $bc = new \backup_controller(
+            \backup::TYPE_1COURSE,
+            $course->id,
+            \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_IMPORT,
+            $USER->id
+        );
+        $bc->get_plan()->get_setting('users')->set_status(\backup_setting::NOT_LOCKED);
+        $bc->get_plan()->get_setting('users')->set_value(true);
+        $backupid = $bc->get_backupid();
+        $bc->execute_plan();
+        $bc->destroy();
+
+        // Tamper with the activity XML as a crafted .mbz could.
+        $files = glob($CFG->backuptempdir . '/' . $backupid . '/activities/mexcbt_*/mexcbt.xml');
+        $this->assertCount(1, $files);
+        $dom = new \DOMDocument();
+        $this->assertTrue($dom->load($files[0]));
+        $xpath = new \DOMXPath($dom);
+        $tamper = [
+            '/activity/mexcbt/targetlinkuri' => 'javascript:alert(1)',
+            '/activity/mexcbt/deliveryid' => 'spoofed-delivery',
+            '/activity/mexcbt/deliveryidhash' => sha1('spoofed-delivery'),
+            '/activity/mexcbt/reviewurl' => 'file:///etc/passwd',
+            '/activity/mexcbt/reviewcustom' => '"not an object"',
+            '/activity/mexcbt/grade' => '-5',
+            '/activity/mexcbt/gradepolicy' => 'bogus',
+            '/activity/mexcbt/grades/grade/activityprogress' => 'Hacked',
+            '/activity/mexcbt/scores/score/gradingprogress' => 'Hacked',
+        ];
+        foreach ($tamper as $path => $value) {
+            $nodes = $xpath->query($path);
+            $this->assertGreaterThan(0, $nodes->length, $path);
+            foreach ($nodes as $node) {
+                $node->textContent = $value;
+            }
+        }
+        $this->assertNotFalse($dom->save($files[0]));
+
+        $newcourseid = \restore_dbops::create_new_course('Restored', 'R2', $course->category);
+        $rc = new \restore_controller(
+            $backupid,
+            $newcourseid,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_IMPORT,
+            $USER->id,
+            \backup::TARGET_NEW_COURSE
+        );
+        $rc->get_plan()->get_setting('users')->set_status(\backup_setting::NOT_LOCKED);
+        $rc->get_plan()->get_setting('users')->set_value(true);
+        $this->assertTrue($rc->execute_precheck());
+        $rc->execute_plan();
+        $rc->destroy();
+
+        $restored = $DB->get_record('mexcbt', ['course' => $newcourseid], '*', MUST_EXIST);
+        // A launch URL that is not http(s) is dropped, and the delivery id follows the URL, not the backup.
+        $this->assertSame('', $restored->targetlinkuri);
+        $this->assertNull($restored->deliveryid);
+        $this->assertNull($restored->deliveryidhash);
+        // A review URL that is not http(s) turns the review off.
+        $this->assertEquals(0, $restored->reviewable);
+        $this->assertNull($restored->reviewurl);
+        $this->assertNull($restored->reviewcustom);
+        // Grade and policy are normalised as on add and update.
+        $this->assertEquals(100, $restored->grade);
+        $this->assertSame('latest', $restored->gradepolicy);
+        // Results with unknown progress values are skipped.
+        $this->assertFalse($DB->record_exists('mexcbt_grade', ['mexcbtid' => $restored->id]));
+        $this->assertSame(0, $DB->count_records('mexcbt_score', ['mexcbtid' => $restored->id]));
+    }
 }
