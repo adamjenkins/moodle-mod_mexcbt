@@ -16,12 +16,13 @@
 
 namespace mod_mexcbt\local\ags;
 
+use mod_mexcbt\local\access;
 use mod_mexcbt\local\token_service;
 
 /**
  * Routes AGS requests: {contextid}/lineitems/{lineitemid}[/scores|/results] under ags.php.
  *
- * Path shape: V6 形式 ベース URL/{contextId}/lineitems/{lineItemId} [SPEC AGS-1]. Routing by path
+ * Path shape: V6 形式 ベース URL/{contextId}/lineitems/{lineItemId} (V6 p.54). Routing by path
  * info follows mod/lti/services.php.
  *
  * @package    mod_mexcbt
@@ -50,6 +51,9 @@ final class router {
         array $query = []
     ): response {
         global $DB;
+        if (!access::is_enabled()) {
+            return response::error(403, 'access_denied');
+        }
         if (!preg_match('#^/(\d+)/lineitems/([0-9a-fA-F-]{36})(/scores|/results)?/?$#', $path, $m)) {
             return response::error(404, 'not_found');
         }

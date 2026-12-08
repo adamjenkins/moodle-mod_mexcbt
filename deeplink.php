@@ -34,6 +34,7 @@ require_login($course);
 $context = context_course::instance($course->id);
 require_capability('moodle/course:manageactivities', $context);
 require_capability('mod/mexcbt:addinstance', $context);
+\mod_mexcbt\local\access::require_enabled();
 
 if ($sectionid) {
     $found = $DB->get_field('course_sections', 'section', ['id' => $sectionid, 'course' => $course->id]);

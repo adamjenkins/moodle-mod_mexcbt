@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Test review launch (テスト結果レビュー) for one examinee [SPEC DL-4, AGS-2; 資料6].
+ * Test review launch (テスト結果レビュー) for one examinee: the same line item as the test launch, with
+ * for_user_id and for_roles naming the examinee (V6 p.53-55, 資料6).
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -34,12 +35,14 @@ require_login($course, false, $cm);
 $context = context_module::instance($cm->id);
 require_capability('mod/mexcbt:review', $context);
 require_sesskey();
+\mod_mexcbt\local\access::require_enabled();
 
 $viewurl = new moodle_url('/mod/mexcbt/view.php', ['id' => $cm->id]);
 if (!\mod_mexcbt\platform::is_configured()) {
     mexcbt_refuse_launch($context, 'noregistration', $viewurl);
 }
-if (!is_enrolled(context_course::instance($course->id), $userid)) {
+// The examinee must be actively enrolled here and, in separate groups, share a group with the teacher.
+if (!\mod_mexcbt\local\access::can_see_examinee($course, $context, (int) $USER->id, $userid)) {
     throw new moodle_exception('error:reviewnotavailable', 'mod_mexcbt', $viewurl);
 }
 $grade = $DB->get_record('mexcbt_grade', ['mexcbtid' => $mexcbt->id, 'userid' => $userid]) ?: null;

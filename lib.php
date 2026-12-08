@@ -31,7 +31,9 @@ use mod_mexcbt\local\grade_writer;
 use mod_mexcbt\local\util;
 
 /**
- * Supported features (RELATIONS.md section 4.7). FEATURE_GROUPMEMBERSONLY is deprecated in 5.3.
+ * Supported features. Activity-level groups are not supported: the course's separate groups mode
+ * limits the results list and test reviews instead (\mod_mexcbt\local\access).
+ * FEATURE_GROUPMEMBERSONLY is deprecated in 5.3.
  *
  * @param string $feature FEATURE_xx constant
  * @return mixed
@@ -496,7 +498,7 @@ function mexcbt_repost_if_needed(moodle_url $pageurl): bool {
  * Refuse a launch: log launch_refused and throw the user-facing error.
  *
  * @param context $context module or course context
- * @param string $reason nodeployment|notopen|closed|noregistration|noretake
+ * @param string $reason nodeployment|notopen|closed|noregistration|notarget|noretake
  * @param moodle_url $returnurl
  * @return never
  * @throws moodle_exception
@@ -514,12 +516,16 @@ function mexcbt_refuse_launch(context $context, string $reason, moodle_url $retu
  *
  * @param stdClass $mexcbt
  * @param int $userid
- * @return string|null nodeployment|notopen|closed|noregistration|noretake
+ * @return string|null notopen|closed|noregistration|notarget|noretake
  */
 function mexcbt_get_launch_block_reason(stdClass $mexcbt, int $userid): ?string {
     global $DB;
     if (!\mod_mexcbt\platform::is_configured()) {
         return 'noregistration';
+    }
+    if (!preg_match('#^https?://#i', trim((string) ($mexcbt->targetlinkuri ?? '')))) {
+        // For example a restored backup whose launch URL was not http(s).
+        return 'notarget';
     }
     if ($window = mexcbt_get_window_state($mexcbt)) {
         return $window;

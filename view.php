@@ -33,6 +33,7 @@ $mexcbt = $DB->get_record('mexcbt', ['id' => $cm->instance], '*', MUST_EXIST);
 require_login($course, false, $cm);
 $context = context_module::instance($cm->id);
 require_capability('mod/mexcbt:view', $context);
+\mod_mexcbt\local\access::require_enabled();
 
 mexcbt_view($mexcbt, $course, $cm, $context);
 
@@ -62,32 +63,28 @@ if (
     $mygradebook = (float) $gradinginfo->items[0]->grades[$USER->id]->grade;
 }
 
-$reviewlist = null;
+$resultstable = null;
 if (has_capability('mod/mexcbt:viewresults', $context)) {
-    $users = get_enrolled_users($context, 'mod/mexcbt:attempt', 0, 'u.*', 'u.lastname ASC, u.firstname ASC');
-    $grades = [];
-    if ($users) {
-        [$insql, $inparams] = $DB->get_in_or_equal(array_keys($users), SQL_PARAMS_NAMED);
-        $records = $DB->get_records_select(
-            'mexcbt_grade',
-            "mexcbtid = :mexcbtid AND userid $insql",
-            ['mexcbtid' => $mexcbt->id] + $inparams
-        );
-        foreach ($records as $record) {
-            $grades[$record->userid] = $record;
-        }
-    }
-    $reviewlist = new \mod_mexcbt\output\review_list(
+    $resultstable = new \mod_mexcbt\output\results_table(
         $mexcbt,
         $cm,
-        $users,
-        $grades,
+        $course,
+        $context,
+        (int) $USER->id,
         has_capability('mod/mexcbt:review', $context)
     );
+    $resultstable->define_baseurl($PAGE->url);
 }
 
-$page = new \mod_mexcbt\output\view_page($mexcbt, $cm, $canattempt, $blocked, $mygrade, $mygradebook, $reviewlist);
+$page = new \mod_mexcbt\output\view_page($mexcbt, $cm, $canattempt, $blocked, $mygrade, $mygradebook);
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('mod_mexcbt/view', $page->export_for_template($OUTPUT));
+if ($resultstable) {
+    echo $OUTPUT->heading(get_string('results', 'mod_mexcbt'), 3, 'h5 mt-4');
+    if (empty($mexcbt->reviewable)) {
+        echo html_writer::tag('p', get_string('reviewnotoffered', 'mod_mexcbt'), ['class' => 'text-body-secondary']);
+    }
+    $resultstable->out(50, false);
+}
 echo $OUTPUT->footer();

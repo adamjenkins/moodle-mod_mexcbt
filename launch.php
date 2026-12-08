@@ -33,6 +33,7 @@ require_login($course, false, $cm);
 $context = context_module::instance($cm->id);
 require_capability('mod/mexcbt:attempt', $context);
 require_sesskey();
+\mod_mexcbt\local\access::require_enabled();
 
 $viewurl = new moodle_url('/mod/mexcbt/view.php', ['id' => $cm->id]);
 if ($reason = mexcbt_get_launch_block_reason($mexcbt, (int) $USER->id)) {

@@ -23,7 +23,7 @@ use mod_mexcbt\platform;
  *
  * Adapts the request checks of mod/lti/token.php, but verifies the assertion against MEXCBT's JWKS
  * (setting tooljwksurl) instead of an lti_types row, and adds aud, exp and jti replay checks
- * [INTL 4.2; dev-docs/gakushu-e-portal/RELATIONS.md section 4.2].
+ * (RFC 7523 §3; 1EdTech Security Framework 1.0 §4.1.1).
  *
  * @package    mod_mexcbt
  * @copyright  1999 onwards Martin Dougiamas  {@link http://moodle.com}
@@ -64,6 +64,9 @@ final class token_service {
      */
     public function issue(array $post): array {
         global $DB;
+        if (!access::is_enabled()) {
+            return [403, ['error' => 'access_denied']];
+        }
         $assertion = (string) ($post['client_assertion'] ?? '');
         $type = (string) ($post['client_assertion_type'] ?? '');
         $grant = (string) ($post['grant_type'] ?? '');

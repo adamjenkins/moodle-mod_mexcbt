@@ -37,7 +37,6 @@ class view_page implements renderable, templatable {
      * @param string|null $blockedreason lang string key when the launch is not possible
      * @param \stdClass|null $mygrade the user's mexcbt_grade row
      * @param float|null $mygradebook the user's gradebook grade
-     * @param review_list|null $reviewlist shown to teachers
      */
     public function __construct(
         /** @var \stdClass Activity. */
@@ -52,8 +51,6 @@ class view_page implements renderable, templatable {
         protected ?\stdClass $mygrade,
         /** @var float|null Own gradebook grade. */
         protected ?float $mygradebook,
-        /** @var review_list|null Teacher list. */
-        protected ?review_list $reviewlist = null,
     ) {
     }
 
@@ -81,8 +78,6 @@ class view_page implements renderable, templatable {
             'hasgrade' => $this->mygradebook !== null,
             'grade' => $this->mygradebook !== null ? format_float($this->mygradebook, 2) : '',
             'grademax' => format_float((float) $m->grade, 2),
-            'hasreviewlist' => $this->reviewlist !== null,
-            'reviewlist' => $this->reviewlist ? $this->reviewlist->export_for_template($output) : null,
         ];
         return $data;
     }

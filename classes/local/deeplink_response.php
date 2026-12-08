@@ -21,9 +21,9 @@ use mod_mexcbt\platform;
 /**
  * Verifies a Deep Linking response from MEXCBT and turns its items into mexcbt activities.
  *
- * Contract: dev-docs/gakushu-e-portal/RELATIONS.md section 4.4. Unlike mod_lti's
- * lti_convert_from_jwt() (which checks neither aud, nonce nor deployment_id, MOODLE53-LTI-NOTES §4),
- * every check in the 1EdTech Security Framework list is applied [INTL 2.5].
+ * Unlike mod_lti's lti_convert_from_jwt() in Moodle 5.3 (which checks neither aud, nonce nor
+ * deployment_id), every check of 1EdTech Security Framework 1.0 §5.2.2 and Deep Linking 2.0 §4.5 is
+ * applied: signature, iss, aud, exp/iat, message type, data, deployment_id and a single-use nonce.
  *
  * @package    mod_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -123,6 +123,8 @@ final class deeplink_response {
         $moduleid = (int) $DB->get_field('modules', 'id', ['name' => 'mexcbt'], MUST_EXIST);
         $cmids = [];
         foreach ($items as $item) {
+            // Refuses when the module is disabled or not allowed in this course ('moduledisable').
+            can_add_moduleinfo($course, 'mexcbt', $sectionnum);
             $data = content_item::parse($item);
             $data->modulename = 'mexcbt';
             $data->module = $moduleid;

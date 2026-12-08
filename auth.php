@@ -28,6 +28,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use mod_mexcbt\local\auth_request;
 use mod_mexcbt\local\id_token_builder;
 use mod_mexcbt\local\util;
 use mod_mexcbt\platform;
@@ -39,6 +40,7 @@ $pageurl = new moodle_url('/mod/mexcbt/auth.php');
 if (mexcbt_repost_if_needed($pageurl)) {
     die();
 }
+\mod_mexcbt\local\access::require_enabled();
 
 $scope = optional_param('scope', '', PARAM_TEXT);
 $responsetype = optional_param('response_type', '', PARAM_TEXT);
@@ -76,12 +78,8 @@ if ($scope === '' || $responsetype === '' || $clientid === '' || $loginhint === 
 } else if (!isloggedin() || isguestuser()) {
     $error = 'login_required';
 } else {
-    $launch = $DB->get_record('mexcbt_launch', ['token' => $messagehint]);
-    if (
-        !$launch || (int) $launch->timeexpires < time() || (int) $launch->userid !== (int) $USER->id
-            || !hash_equals((string) $launch->loginhint, $loginhint) || $launch->nonce !== null
-    ) {
-        $launch = null;
+    $launch = auth_request::find_launch($messagehint, $loginhint, (int) $USER->id);
+    if (!$launch) {
         $error = 'access_denied';
     }
 }
@@ -102,10 +100,7 @@ if ($launch) {
     }
 
     // Single use: claim the launch by recording the nonce (only one request can win).
-    $noncehash = hash('sha256', $nonce);
-    $DB->set_field_select('mexcbt_launch', 'nonce', $noncehash, 'id = :id AND nonce IS NULL', ['id' => $launch->id]);
-    $claimed = $DB->get_field('mexcbt_launch', 'nonce', ['id' => $launch->id]);
-    if ($claimed !== $noncehash) {
+    if (!auth_request::claim($launch, $nonce)) {
         $error = 'access_denied';
     } else {
         if ($launch->messagetype === util::MSG_DEEPLINKING) {

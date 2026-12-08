@@ -37,6 +37,7 @@ if (mexcbt_repost_if_needed($pageurl)) {
 
 $jwt = required_param('JWT', PARAM_RAW_TRIMMED);
 require_login(null, false);
+\mod_mexcbt\local\access::require_enabled();
 
 try {
     $response = (new deeplink_response())->process($jwt, (int) $USER->id);
